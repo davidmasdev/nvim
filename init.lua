@@ -320,11 +320,25 @@ require("lazy").setup({
                 vim.g.vimtex_view_general_options = "@pdf"
             end,
         },
+        {
+            "NeogitOrg/neogit",
+            lazy = true,
+            dependencies = {
+                "nvim-lua/plenary.nvim",
+                "sindrets/diffview.nvim",
+                "ibhagwan/fzf-lua",
+            },
+            cmd = "Neogit",
+            keys = {
+                { "<leader>g", "<cmd>Neogit<cr>", desc = "Show Neogit UI" },
+            },
+            opts = {},
+        },
     },
     -- Colorscheme
     install = { colorscheme = { "solarized" } },
     -- automatically check for plugin updates
-    checker = { enabled = true },
+    checker = { enabled = false },
     rocks = { enabled = false },
 })
 
